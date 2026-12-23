@@ -2,6 +2,8 @@
 
 分支：[`claude/sqlserver-server-objects-7d9852`](https://github.com/amwwgjj/dbx/tree/claude/sqlserver-server-objects-7d9852) · [查看改动](https://github.com/amwwgjj/dbx/compare/feat/sqlserver-create-dialog-base...claude/sqlserver-server-objects-7d9852)
 
+> 这个分支负责查看和新建。修改、测试连接和删除在后续分支 [`feat/sqlserver-server-objects-edit`](7-server-objects-edit.md)。
+
 ## 变更说明 / Change Description
 
 增加“服务器对象”目录，下面是链接服务器和服务器触发器，层级参考 SSMS。
@@ -78,5 +80,5 @@
 ## 已知限制和合并说明
 
 - 依赖 [`feat/sqlserver-create-dialog-base`](1-create-dialog-base.md)，要在它之后合入。
-- 还不能修改或删除链接服务器，也不能新建触发器。
-- 与上游 `main`（`7d86175a8`）没有冲突；与安全性、代理作业分支在公共文件上有冲突，要依次合入。
+- 修改和删除在[编辑分支](7-server-objects-edit.md)；不能新建触发器。
+- 与上游 `main`（`f72df0ab4`）没有冲突；与安全性、代理作业分支在公共文件上有冲突，要依次合入。

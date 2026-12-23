@@ -2,6 +2,8 @@
 
 分支：[`claude/sqlserver-security-52e3bd`](https://github.com/amwwgjj/dbx/tree/claude/sqlserver-security-52e3bd) · [查看改动](https://github.com/amwwgjj/dbx/compare/feat/sqlserver-create-dialog-base...claude/sqlserver-security-52e3bd)
 
+> 这个分支负责查看和新建。修改和删除在后续分支 [`feat/sqlserver-security-edit`](6-security-edit.md)。
+
 ## 变更说明 / Change Description
 
 在对象树里增加“安全性”目录，层级参考 SSMS。
@@ -77,12 +79,12 @@ Related [#17580](https://github.com/t8y2/dbx/issues/17580)（P1，“SQL Server 
 | --- | --- |
 | 列出登录名、类型、是否禁用 | ✅ |
 | 创建登录名 | ✅ |
-| 删除、启用/禁用登录名，重置密码，修改默认数据库 | ❌ 未做 |
+| 删除、启用/禁用登录名，重置密码，修改默认数据库 | ➡️ [编辑分支](6-security-edit.md) |
 | 列出数据库用户和角色 | ✅ |
 | 创建映射到登录名的用户 | ✅ 创建时可以同时选择角色 |
-| 对已有用户加入/移出角色、删除用户 | ❌ 未做 |
+| 对已有用户加入/移出角色、删除用户 | ➡️ [编辑分支](6-security-edit.md) |
 | 查看权限 | 部分：数据库、架构和对象级（含列级）；服务器级未做 |
-| `GRANT` / `REVOKE` | ❌ 未做 |
+| `GRANT` / `REVOKE` | ➡️ [编辑分支](6-security-edit.md) |
 | “显示用户管理”开关（`show_user_admin`） | ❌ 未接入 |
 | 只读连接保护 | ✅ 沿用现有确认 |
 
@@ -91,4 +93,4 @@ Related [#17580](https://github.com/t8y2/dbx/issues/17580)（P1，“SQL Server 
 ## 已知限制和合并说明
 
 - 依赖 [`feat/sqlserver-create-dialog-base`](1-create-dialog-base.md)，要在它之后合入。
-- 与上游 `main`（`7d86175a8`）没有冲突；与服务器对象、代理作业分支都改了命令注册和多语言等公共文件，先合入一个后，其他分支要重新合并 `main`。
+- 与上游 `main`（`f72df0ab4`）没有冲突；与服务器对象、代理作业分支都改了命令注册和多语言等公共文件，先合入一个后，其他分支要重新合并 `main`。

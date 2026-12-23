@@ -2,6 +2,8 @@
 
 分支：[`claude/sqlserver-agent-jobs-fb3afd`](https://github.com/amwwgjj/dbx/tree/claude/sqlserver-agent-jobs-fb3afd) · [查看改动](https://github.com/amwwgjj/dbx/compare/feat/sqlserver-create-dialog-base...claude/sqlserver-agent-jobs-fb3afd)
 
+> 这个分支负责查看和新建。启动、停止、修改和删除在后续分支 [`feat/sqlserver-agent-jobs-edit`](8-agent-jobs-edit.md)。
+
 ## 变更说明 / Change Description
 
 增加“SQL Server 代理”目录和作业页面。
@@ -51,7 +53,7 @@
 - 本分支：类型检查通过；相关前端测试 341 项全部通过。
 - 在本机 SQL Server 2022 上用 2 个临时作业、133 次运行记录实测了列表、筛选、分页和展开步骤，测试后已删除。
 - 附带默认跳过的真库测试 `live_sqlserver_agent_jobs.rs`。
-- 没有测到：代理服务运行中的“正在运行”状态和下次运行时间（测试机上服务是停止的）、数据量很大的历史记录。
+- 没有测到：下次运行时间、数据量很大的历史记录。“正在运行”状态是在[编辑分支](8-agent-jobs-edit.md)上测的。
 - 合并五个分支后的整体测试结果见 [总说明](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#整体测试)。
 
 - [ ] `make check` 通过（没有直接运行这个命令，提 PR 前要补）
@@ -70,12 +72,12 @@ Related [#4720](https://github.com/t8y2/dbx/issues/4720)、[#17315](https://gith
 | 列出作业 | [#17282](https://github.com/t8y2/dbx/issues/17282)、[#4720](https://github.com/t8y2/dbx/issues/4720) | ✅ |
 | 作业状态、上次运行结果、历史和步骤 | [#4720](https://github.com/t8y2/dbx/issues/4720) | ✅ |
 | 新建作业 | [#17315](https://github.com/t8y2/dbx/issues/17315) | ✅ |
-| 手动执行作业 | [#4720](https://github.com/t8y2/dbx/issues/4720) | ❌ 未做 |
-| 修改、删除作业 | [#17315](https://github.com/t8y2/dbx/issues/17315) | ❌ 未做 |
+| 手动执行作业 | [#4720](https://github.com/t8y2/dbx/issues/4720) | ➡️ [编辑分支](8-agent-jobs-edit.md) |
+| 修改、删除作业 | [#17315](https://github.com/t8y2/dbx/issues/17315) | ➡️ [编辑分支](8-agent-jobs-edit.md) |
 
 讨论区还有同样的需求：[#17122](https://github.com/t8y2/dbx/discussions/17122)。
 
 ## 已知限制和合并说明
 
 - 依赖 [`feat/sqlserver-create-dialog-base`](1-create-dialog-base.md)，要在它之后合入。
-- 与上游 `main`（`7d86175a8`）没有冲突；与安全性、服务器对象分支在公共文件上有冲突，要依次合入。
+- 与上游 `main`（`f72df0ab4`）没有冲突；与安全性、服务器对象分支在公共文件上有冲突，要依次合入。
