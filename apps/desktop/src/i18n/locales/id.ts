@@ -5820,7 +5820,6 @@ export default withEnglishFallback({
     writeToDatabase: "Tulis ke Database",
     cancelEdit: "Batal",
     sourceSaved: "Sumber disimpan",
-    sourceSavedWithSkipped: "Sumber disimpan. {count} pernyataan lain yang tidak mendefinisikan rutin tidak dijalankan.",
     sourceSaveSuppressed: "Tidak disimpan: skrip mengaktifkan NOEXEC atau PARSEONLY, sehingga tidak ada yang dibuat.",
     sourceSaveFailed: "Gagal menyimpan sumber: {message}",
     refreshDiscardConfirm: "Menyegarkan akan membuang perubahan sumber yang belum disimpan. Lanjutkan?",
