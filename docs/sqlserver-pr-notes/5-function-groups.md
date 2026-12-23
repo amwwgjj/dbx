@@ -57,6 +57,7 @@
 ## 验证 / Validation
 
 - 合并上游 `main`（`7d86175a8`）后重跑：类型检查、lint、连接类型检查通过；前端全量 19106 项通过，3 项失败（Redis 删除分组 2 项、更新下载地址 1 项，改动前就有）。
+- Rust 单元测试（合并后重跑）：SQL Server 驱动 191 项、`dbx-sql-core` 852 项全部通过；`dbx-core` 4654 项通过，4 项失败。其中 3 项（ClickHouse 代理、ZooKeeper 取消、密钥迁移）改动前就有；1 项是 Consul 测试受测试机的 HTTP 代理影响，去掉代理后通过。
 - 合并后又在本机 SQL Server 2022 上实测了函数分类、模板参数、`GO 2` 多批次执行和保存。
 - 合并五个分支后的整体测试结果见 [总说明](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#整体测试)。
 
