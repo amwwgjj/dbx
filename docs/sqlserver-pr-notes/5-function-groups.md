@@ -1,6 +1,6 @@
 # feat(sqlserver): 函数分类、GO 脚本执行和保存
 
-分支：[`feat/sqlserver-function-groups`](https://github.com/amwwgjj/dbx/tree/feat/sqlserver-function-groups) · [查看改动](https://github.com/amwwgjj/dbx/compare/main...feat/sqlserver-function-groups)
+分支：[`feat/sqlserver-function-groups`](https://github.com/amwwgjj/dbx/tree/feat/sqlserver-function-groups) · [查看改动](https://github.com/t8y2/dbx/compare/main...amwwgjj:dbx:feat/sqlserver-function-groups)
 
 ## 变更说明 / Change Description
 
@@ -32,12 +32,32 @@
 
 ## 涉及前端 / Frontend Changes
 
-- [ ] 本 PR 涉及前端改动，截图还没有补，提 PR 前需要补上
+- [x] 本 PR 涉及前端改动，已附截图
+
+**函数分类和右键菜单**
+
+![函数分类和右键菜单](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/function-groups-menu.png)
+
+**用模板新建并保存到数据库**
+
+![用模板新建并保存到数据库](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/function-template-saved.png)
+
+**填写 SSMS 模板参数**
+
+![填写 SSMS 模板参数](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/function-template-params.png)
+
+**执行带 GO 2 的脚本，返回 4 个结果**
+
+![执行带 GO 2 的脚本，返回 4 个结果](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/function-go-results.png)
+
+**SQL Server 执行模式设置**
+
+![SQL Server 执行模式设置](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/function-exec-setting.png)
 
 ## 验证 / Validation
 
-- 本分支：类型检查通过；SQL Server 相关前端测试 182 项全部通过。
-- 在本机 SQL Server 2022 上实测过函数分类、模板、多批次执行和保存。
+- 合并上游 `main`（`7d86175a8`）后重跑：类型检查、lint、连接类型检查通过；前端全量 19106 项通过，3 项失败（Redis 删除分组 2 项、更新下载地址 1 项，改动前就有）。
+- 合并后又在本机 SQL Server 2022 上实测了函数分类、模板参数、`GO 2` 多批次执行和保存。
 - 合并五个分支后的整体测试结果见 [总说明](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#整体测试)。
 
 - [ ] `make check` 通过（没有直接运行这个命令，提 PR 前要补）
@@ -53,5 +73,5 @@
 ## 已知限制和合并说明
 
 - 不依赖其他分支，可以单独合入。
-- 与上游 `main`（`7d86175a8`）在 `apps/desktop/src/App.vue` 有一处冲突，提 PR 前要合并 `main` 解决。
-- 查看改动时会看到 4 个 CI 和 Kingbase 的提交，它们来自上游 `main`，不属于这个功能；向上游提 PR 时不会出现。
+- 已合并上游 `main`（`7d86175a8`），没有冲突。原来在 `App.vue` 的一处冲突已解决。
+- 上面的“查看改动”是和上游 `main` 比较，只显示这个功能的改动。
