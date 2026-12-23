@@ -25,7 +25,8 @@
 **保护**
 - 当前登录没有权限修改的项目显示为只读。
 - 不能禁用当前连接正在使用的登录名，也不能拒绝它连接。
-- 内置对象保持只读，包括 `sa`。
+- `sa` 可以启用、禁用和改密码，其他内容只读，也不能删除。
+- 其他内置对象保持只读。
 - 密码在脚本、确认文字和错误信息里都会遮住。
 
 ## 变更类型 / Change Type
@@ -45,6 +46,10 @@
 
 ![登录名属性：可以修改](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/security-edit-login.png)
 
+**`sa` 的属性：可以改密码（当前连接就是 `sa`，所以不能禁用）**
+
+![sa 的属性](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/security-edit-sa.png)
+
 **登录名属性：用户映射和角色**
 
 ![登录名属性：用户映射和角色](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/security-edit-login-mappings.png)
@@ -63,14 +68,14 @@
 
 ## 验证 / Validation
 
-- 本分支：类型检查通过；SQL Server 相关的前端测试 262 项全部通过。
+- 本分支：类型检查通过；SQL Server 相关的前端测试 263 项、SQL Server 驱动单元测试 205 项全部通过。
 - 在本机 SQL Server 2022 上实测：
   - 登录名的密码、策略、默认数据库、服务器角色、启用和禁用。
   - 用户映射、默认架构、拥有的架构、角色成员和所有者。
   - 授予和撤销权限，以及列级权限保留。
   - 保存失败时回滚并保留输入。
   - 删除，以及有障碍时不能删除。
-- 没有实测：一次映射多个数据库；SQL Server 2012 以前的版本。
+- 没有实测：对 `sa` 真正执行启用、禁用和改密码（测试连接用的就是 `sa`，只有自动测试覆盖）；一次映射多个数据库；SQL Server 2012 以前的版本。
 - 合并后的整体测试结果见 [总说明](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#整体测试)。
 
 - [ ] `make check` 通过（没有直接运行这个命令，提 PR 前要补）
@@ -84,7 +89,7 @@ Related [#17580](https://github.com/t8y2/dbx/issues/17580)（P1，“SQL Server 
 | [#17580](https://github.com/t8y2/dbx/issues/17580) 的要求 | 查看分支加本分支 |
 | --- | --- |
 | 列出、创建登录名 | ✅ 查看分支 |
-| 删除、启用/禁用登录名，重置密码，修改默认数据库 | ✅ 本分支（`sa` 除外） |
+| 删除、启用/禁用登录名，重置密码，修改默认数据库 | ✅ 本分支，`sa` 可以启用/禁用和改密码 |
 | 列出用户和角色，创建映射到登录名的用户 | ✅ 查看分支 |
 | 加入/移出角色、删除用户 | ✅ 本分支 |
 | 数据库、架构和对象级的 `GRANT` / `REVOKE` | ✅ 本分支 |
@@ -94,7 +99,9 @@ Related [#17580](https://github.com/t8y2/dbx/issues/17580)（P1，“SQL Server 
 
 还有两项没做，所以用 `Related`，不用 `Close`。
 
-[#10645](https://github.com/t8y2/dbx/issues/10645)（启用 `sa` 账号）还没有解决：`sa` 被当作内置登录名，属性只读。
+Close https://github.com/t8y2/dbx/issues/10645 （启用 `sa` 账号）
+
+在 `sa` 的属性里填新密码，在“状态”页选“已启用”，一次保存。需要用另一个有权限的登录连接，例如 Windows 管理员。
 
 ## 已知限制和合并说明
 
