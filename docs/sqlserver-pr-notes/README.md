@@ -37,9 +37,31 @@
 - 类型检查和 lint 通过。
 - 在本机 SQL Server 2022 上实测，临时对象已全部删除。
 
+## 提交前检查
+
+在 Windows 11 上对八个分支分别运行 `make check` 和 `make cargo-check-fast`（2026-12-24 完成）：
+
+| 分支 | 提交 | `make check` 的前端测试 | `make cargo-check-fast` |
+|---|---|---|---|
+| `feat/sqlserver-create-dialog-base` | `898807eb8` | 18924 通过，4 失败 | 通过 |
+| `claude/sqlserver-security-52e3bd` | `4a24a780b` | 18964 通过，5 失败 | 通过 |
+| `claude/sqlserver-server-objects-7d9852` | `dead530d0` | 19018 通过，3 失败 | 通过 |
+| `claude/sqlserver-agent-jobs-fb3afd` | `ec959c6d7` | 19050 通过，4 失败 | 通过 |
+| `feat/sqlserver-function-groups` | `2c16ee0ba` | 19104 通过，5 失败 | 通过 |
+| `feat/sqlserver-security-edit` | `77093f508` | 18996 通过，5 失败 | 通过 |
+| `feat/sqlserver-server-objects-edit` | `8319a9e76` | 19059 通过，5 失败 | 通过 |
+| `feat/sqlserver-agent-jobs-edit` | `ba20f9799` | 19118 通过，5 失败 | 通过 |
+
+- `make cargo-check-fast` 全部通过。有 2 处“变量未使用”警告，都在这些分支没有改过的代码里（`installer.rs`、`secret_codec.rs`）。
+- `make check` 在八个分支上都没有全部通过。格式、lint、类型检查都通过，剩下的失败如下：
+  - 前端 3 项，每个分支都有，在没有这些改动的上游基准（`6a43a6930`，函数分类分支是 `7d86175a8`）上同样失败：Redis 删除分组 2 项，临时脚本路径里的反斜杠丢失；更新下载地址 1 项，原因没有查。
+  - 其余失败是全量运行时超时，单独重跑这些文件都通过：`oracleTriggerPlan`、`browserAppStateStorage`、`sidebarObjectNameFilter`。
+  - 连接类型检查没能启动：`scripts/run-check.mjs` 在 Windows 上会去找不存在的 `node_modules/.bin/node.CMD`。直接运行 `node scripts/sync-connection-types.mjs --check`，八个分支都通过。
+- 没有在 Linux 或 macOS 上运行过。
+
 ## 还没做
 
 - 查看服务器级权限，接入“显示用户管理”开关。
 - 新建服务器触发器，修改凭据。
 - 实测对 `sa` 启用、禁用和改密码，一次映射多个数据库，以及 SQL Server 2012 以前的版本。
-- 提 PR 前运行 `make check` 和 `make cargo-check-fast`。
+- 在 Linux 或 CI 上确认 `make check` 全部通过。

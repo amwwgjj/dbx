@@ -67,8 +67,8 @@
 - 附带默认跳过的真库测试 `live_sqlserver_security.rs`，需要设置 `DBX_LIVE_SQLSERVER_*` 环境变量才会运行。
 - 合并五个分支后的整体测试结果见 [总说明](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#整体测试)。
 
-- [ ] `make check` 通过（没有直接运行这个命令，提 PR 前要补）
-- [ ] `make cargo-check-fast` 通过（没有直接运行这个命令，提 PR 前要补）
+- [ ] `make check` 通过：在 Windows 上运行过（`4a24a780b`），没有全部通过。格式、lint、类型检查通过；前端 18964 项通过，5 项失败，其中 3 项在上游基准 `6a43a6930` 上同样失败；另外 2 项是全量运行时超时，单独重跑通过。连接类型检查因脚本的 Windows 问题没能启动，直接运行该脚本通过。详见[提交前检查](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#提交前检查)。
+- [x] `make cargo-check-fast` 通过（`4a24a780b`）
 - [x] 相关测试通过
 
 ## 关联 Issue / Related Issue

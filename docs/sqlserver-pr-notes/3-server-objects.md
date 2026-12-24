@@ -67,8 +67,8 @@
 - 服务器触发器窗口最后一次样式调整后只跑了自动测试，没有再截图。
 - 合并五个分支后的整体测试结果见 [总说明](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#整体测试)。
 
-- [ ] `make check` 通过（没有直接运行这个命令，提 PR 前要补）
-- [ ] `make cargo-check-fast` 通过（没有直接运行这个命令，提 PR 前要补）
+- [ ] `make check` 通过：在 Windows 上运行过（`dead530d0`），没有全部通过。格式、lint、类型检查通过；前端 19018 项通过，3 项失败，其中 3 项在上游基准 `6a43a6930` 上同样失败。连接类型检查因脚本的 Windows 问题没能启动，直接运行该脚本通过。详见[提交前检查](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#提交前检查)。
+- [x] `make cargo-check-fast` 通过（`dead530d0`）
 - [x] 相关测试通过
 
 ## 关联 Issue / Related Issue

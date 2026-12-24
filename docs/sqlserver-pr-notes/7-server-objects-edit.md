@@ -61,8 +61,8 @@
 - 链接服务器都指向本机，没有测过连接其他服务器或其他类型的数据源。
 - 合并后的整体测试结果见 [总说明](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#整体测试)。
 
-- [ ] `make check` 通过（没有直接运行这个命令，提 PR 前要补）
-- [ ] `make cargo-check-fast` 通过（没有直接运行这个命令，提 PR 前要补）
+- [ ] `make check` 通过：在 Windows 上运行过（`8319a9e76`），没有全部通过。格式、lint、类型检查通过；前端 19059 项通过，5 项失败，其中 3 项在上游基准 `6a43a6930` 上同样失败；另外 2 项是全量运行时超时，单独重跑通过。连接类型检查因脚本的 Windows 问题没能启动，直接运行该脚本通过。详见[提交前检查](https://github.com/amwwgjj/dbx/blob/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/README.md#提交前检查)。
+- [x] `make cargo-check-fast` 通过（`8319a9e76`）
 - [x] 相关测试通过
 
 ## 关联 Issue / Related Issue
