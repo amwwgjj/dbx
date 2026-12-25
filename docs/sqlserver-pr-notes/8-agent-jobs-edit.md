@@ -9,6 +9,7 @@
 **运行**
 - 开始作业，可以选择从哪一步开始；停止作业。
 - 作业开始后，页面自动跟踪到结束，左侧树同步显示“正在运行”和最后的结果。
+- 作业还在运行时，历史记录里就能看到已经完成的步骤。
 - 代理服务已停止、作业没在运行时，按钮不可用并说明原因。
 
 **修改**
@@ -48,6 +49,10 @@
 **作业正在运行**
 
 ![作业正在运行](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/agent-running.png)
+
+**运行中查看历史记录：已完成的步骤先显示出来**
+
+![运行中查看历史记录](https://raw.githubusercontent.com/amwwgjj/dbx/docs/sqlserver-pr-notes/docs/sqlserver-pr-notes/images/agent-history-live.png)
 
 **修改步骤**
 
